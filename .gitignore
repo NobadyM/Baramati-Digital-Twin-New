@@ -1,0 +1,36 @@
+# Virtual environments
+venv/
+.venv/
+env/
+backend/venv/
+
+# Python
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyc
+
+# Node & Frontend
+node_modules/
+dist/
+dist-ssr/
+*.local
+
+# Local Baramati training outputs and runtime data
+/backend/artifacts/
+/backend/baramati_digital_twin.db
+/Baramati_CPCB_Cleaned_Model_Data_Formatted (1).xlsx
+
+# System & IDE
+.DS_Store
+.idea/
+.vscode/
+*.log
+
+# Local environment configuration
+/frontend/.env
+/backend/.env
+
+# Local databases
+/backend/delhi_digital_twin.db
+/backend/baramati_digital_twin.db
