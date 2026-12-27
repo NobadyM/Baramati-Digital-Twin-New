@@ -1,15 +1,32 @@
-﻿<!doctype html>
+<!doctype html>
 <html lang="en">
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0" />
-    <meta name="theme-color" content="#080D18" />
-    <meta name="description" content="Baramati Digital Twin — Real-time air-quality monitoring, anomaly detection, and environmental analytics." />
-    <title>Baramati Digital Twin — Air Quality Intelligence Platform</title>
+    <meta name="theme-color" content="#F6F8FA" />
+    <meta name="description" content="Baramati Digital Twin — modelled US AQI air quality estimates from Open-Meteo and CAMS on a ~45 km grid." />
+    <title>baramati air — modelled US AQI</title>
+    <script>
+      (function () {
+        try {
+          var pref = localStorage.getItem("baramati-theme") || "auto";
+          var resolved =
+            pref === "dark" || pref === "light"
+              ? pref
+              : window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches
+                ? "dark"
+                : "light";
+          document.documentElement.setAttribute("data-theme", resolved);
+          document.documentElement.setAttribute("data-theme-pref", pref);
+        } catch (e) {
+          document.documentElement.setAttribute("data-theme", "light");
+        }
+      })();
+    </script>
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet" />
+    <link href="https://fonts.googleapis.com/css2?family=Anek+Latin:wdth,wght@75..125,400..800&display=swap" rel="stylesheet" />
   </head>
   <body>
     <div id="root"></div>

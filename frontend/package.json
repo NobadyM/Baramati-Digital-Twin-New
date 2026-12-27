@@ -10,12 +10,22 @@
     "preview": "vite preview"
   },
   "dependencies": {
+    "@deck.gl/core": "^10.0.0",
+    "@deck.gl/layers": "^10.0.0",
+    "@deck.gl/maplibre": "^10.0.0",
+    "@react-three/drei": "^10.7.9",
+    "@react-three/fiber": "^9.8.2",
+    "@tailwindcss/vite": "^4.3.5",
     "leaflet": "^1.9.4",
     "lucide-react": "^1.54.0",
+    "maplibre-gl": "^6.23.1",
+    "motion": "^15.0.3",
     "react": "^19.2.8",
     "react-dom": "^19.2.8",
     "react-leaflet": "^5.0.0",
-    "recharts": "^3.10.1"
+    "recharts": "^3.10.1",
+    "tailwindcss": "^4.3.5",
+    "three": "^0.188.0"
   },
   "devDependencies": {
     "@eslint/js": "^10.0.1",
