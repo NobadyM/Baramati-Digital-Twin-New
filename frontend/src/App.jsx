@@ -6,6 +6,7 @@ import {
   fetchTimelineTelemetry,
   fetchReceiptsTelemetry,
   checkBackendHealth,
+  isBackendConfigured,
 } from "./services/api";
 import { applyBandVars, getAqiTheme, normalizeFreshness } from "./lib/aqi";
 import { findNearestRowIndex } from "./lib/receipts";
@@ -78,6 +79,7 @@ export default function App() {
   const [shareOpen, setShareOpen] = useState(false);
   const [nerdOpen, setNerdOpen] = useState(false);
 
+  const backendConfigured = useMemo(() => isBackendConfigured(), []);
   const initializedTimelineRef = useRef(false);
   const activeSection = useActiveSection(scrollRef, SECTION_IDS, !initialLoading);
   const effectiveReduced = reducedMotion || motionPaused;
@@ -365,6 +367,7 @@ export default function App() {
             isOverride={devOverride.active}
             reducedMotion={effectiveReduced}
             active={activeSection === "screen-vibe"}
+            backendConfigured={backendConfigured}
             backendReachable={backendReachable}
             hasData={currentAqi !== null}
             apiError={apiError}
@@ -406,6 +409,7 @@ export default function App() {
           />
 
           <SimulatorScreen
+            backendConfigured={backendConfigured}
             backendReachable={Boolean(backendReachable)}
             resolvedTheme={resolvedTheme}
             reducedMotion={effectiveReduced}
@@ -442,6 +446,7 @@ export default function App() {
           liveData={liveData}
           mapData={mapData}
           locations={activeLocations}
+          backendConfigured={backendConfigured}
           backendReachable={Boolean(backendReachable)}
         />
       </div>

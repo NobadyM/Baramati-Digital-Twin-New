@@ -15,6 +15,7 @@ export default function NerdStuffSheet({
   liveData,
   mapData,
   locations = [],
+  backendConfigured = true,
   backendReachable = false,
 }) {
   const [tab, setTab] = useState("pilot");
@@ -169,7 +170,9 @@ export default function NerdStuffSheet({
 
                   {!backendReachable ? (
                     <p className="py-4 text-sm font-semibold text-muted">
-                      Backend is unreachable — shadow-mode pilot scoring is offline.
+                      {backendConfigured
+                        ? "Backend is unreachable — shadow-mode pilot scoring is offline."
+                        : "Direct Open-Meteo mode — no backend connected, so shadow-mode pilot scoring is paused."}
                     </p>
                   ) : pilotResults.length === 0 ? (
                     <p className="py-4 text-sm font-semibold text-muted">scoring stations…</p>
@@ -299,7 +302,9 @@ export default function NerdStuffSheet({
                     <strong>backend status:</strong>{" "}
                     {backendReachable
                       ? "reachable (live backend + optional shadow-mode ML pilot)."
-                      : "unreachable (reading directly from Open-Meteo fallback)."}
+                      : backendConfigured
+                        ? "unreachable (reading directly from Open-Meteo fallback)."
+                        : "direct Open-Meteo mode (no backend configured on this deployment)."}
                   </p>
                 </div>
               )}

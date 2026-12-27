@@ -25,6 +25,7 @@ const PRESETS = [
 ];
 
 export default function SimulatorScreen({
+  backendConfigured = true,
   backendReachable = false,
   resolvedTheme = "light",
   reducedMotion = false,
@@ -203,7 +204,9 @@ export default function SimulatorScreen({
               </button>
               {!backendReachable && (
                 <span className="text-xs font-medium text-muted">
-                  backend unreachable — ml check runs only when connected
+                  {backendConfigured
+                    ? "backend unreachable — ml check runs only when connected"
+                    : "direct open-meteo mode — no backend connected, ml checks paused"}
                 </span>
               )}
             </div>

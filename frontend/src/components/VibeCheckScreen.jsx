@@ -14,6 +14,7 @@ export default function VibeCheckScreen({
   isOverride = false,
   reducedMotion,
   active,
+  backendConfigured = true,
   backendReachable,
   hasData,
   apiError,
@@ -39,6 +40,7 @@ export default function VibeCheckScreen({
             </div>
           ) : (
             <FallbackNotice
+              backendConfigured={backendConfigured}
               backendReachable={backendReachable}
               hasData={hasData}
               error={apiError}

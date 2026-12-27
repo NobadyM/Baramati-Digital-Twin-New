@@ -52,6 +52,13 @@ function isLocalBlockedByHttps() {
   return https && local;
 }
 
+export function isBackendConfigured() {
+  if (typeof window !== "undefined" && window.location.protocol === "https:") {
+    return Boolean(RAW_API_BASE_URL) && !/127\.0\.0\.1|localhost/.test(RAW_API_BASE_URL);
+  }
+  return Boolean(API_BASE_URL);
+}
+
 async function directTelemetry() {
   const lat = BARAMATI_STATIONS.map((x) => x.latitude).join(",");
   const lon = BARAMATI_STATIONS.map((x) => x.longitude).join(",");
