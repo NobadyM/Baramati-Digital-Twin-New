@@ -76,6 +76,7 @@ export default function App() {
   const [receiptsError, setReceiptsError] = useState(null);
 
   const [motionPaused, setMotionPaused] = useState(false);
+  const [lastSyncedAt, setLastSyncedAt] = useState(null);
   const [shareOpen, setShareOpen] = useState(false);
   const [nerdOpen, setNerdOpen] = useState(false);
 
@@ -96,6 +97,7 @@ export default function App() {
       setIsUnavailable(Boolean(res.isFallback));
       setApiError(res.error || null);
       setBackendReachable(Boolean(health.reachable || res.backendReachable));
+      setLastSyncedAt(new Date().toISOString());
 
       if (tl.slots?.length) {
         setTimelineSlots(tl.slots);
@@ -346,6 +348,7 @@ export default function App() {
           freshnessStatus={freshness}
           dataTime={dataTime}
           isForecast={isForecast}
+          isScrubbed={!isScrubbedToNow}
           isOverride={devOverride.active}
           paused={motionPaused}
           onTogglePause={handleToggleMotionPause}
@@ -363,6 +366,7 @@ export default function App() {
             theme={bandTheme}
             resolvedTheme={resolvedTheme}
             dataTime={dataTime}
+            lastSyncedAt={lastSyncedAt}
             isForecast={isForecast}
             isOverride={devOverride.active}
             reducedMotion={effectiveReduced}

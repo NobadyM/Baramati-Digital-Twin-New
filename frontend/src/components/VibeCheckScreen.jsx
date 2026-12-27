@@ -10,6 +10,7 @@ export default function VibeCheckScreen({
   theme,
   resolvedTheme = "light",
   dataTime,
+  lastSyncedAt = null,
   isForecast,
   isOverride = false,
   reducedMotion,
@@ -105,8 +106,9 @@ export default function VibeCheckScreen({
             <p className="mt-3 max-w-md text-base font-medium leading-snug text-text md:text-lg">
               {theme.advice}
             </p>
-            <p className="mt-3 text-xs font-medium lowercase text-muted">
-              modelled US AQI · ~45 km grid · {formatDataTime(dataTime)} · open-meteo &amp; cams
+            <p className="mt-3 text-xs font-medium lowercase text-muted tabular-nums">
+              modelled US AQI · ~45 km grid · data {formatDataTime(dataTime)}
+              {lastSyncedAt ? ` · updated ${formatDataTime(lastSyncedAt)}` : ""} · open-meteo &amp; cams
             </p>
           </div>
         </div>

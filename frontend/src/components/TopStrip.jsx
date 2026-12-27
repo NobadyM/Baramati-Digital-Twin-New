@@ -1,11 +1,25 @@
+import { useEffect, useState } from "react";
 import { Pause, Play, Share2, Terminal } from "lucide-react";
 import { formatClockOnly, normalizeFreshness } from "../lib/aqi";
 import ThemeSwitcher from "./ThemeSwitcher";
+
+function formatLiveIstClock(date) {
+  return date
+    .toLocaleTimeString("en-IN", {
+      timeZone: "Asia/Kolkata",
+      hour: "numeric",
+      minute: "2-digit",
+      second: "2-digit",
+      hour12: true,
+    })
+    .toLowerCase();
+}
 
 export default function TopStrip({
   freshnessStatus,
   dataTime,
   isForecast,
+  isScrubbed = false,
   paused,
   onTogglePause,
   onOpenNerd,
@@ -16,28 +30,51 @@ export default function TopStrip({
   onChangeTheme,
   isOverride = false,
 }) {
-  const freshness = normalizeFreshness(freshnessStatus);
-  const clock = formatClockOnly(dataTime);
+  const [liveClock, setLiveClock] = useState(() => formatLiveIstClock(new Date()));
+
+  useEffect(() => {
+    const id = setInterval(() => {
+      setLiveClock(formatLiveIstClock(new Date()));
+    }, 1000);
+    return () => clearInterval(id);
+  }, []);
+
+  const rawStatus = String(freshnessStatus || "").toLowerCase();
+  const statusLabel = isOverride
+    ? "preview"
+    : isForecast
+      ? "forecast"
+      : rawStatus === "history"
+        ? "history"
+        : normalizeFreshness(freshnessStatus);
+
+  const showLiveClock = !isOverride && !isForecast && !isScrubbed && rawStatus !== "history";
+  const displayClock = showLiveClock ? liveClock : formatClockOnly(dataTime);
 
   return (
-    <header className="fixed top-0 left-0 right-0 z-40 px-3 pt-3 md:px-8 md:pt-4 pointer-events-none">
-      <div className="mx-auto flex max-w-6xl items-center justify-between gap-1.5 md:gap-2">
-        {/* Left: place + status + time */}
+    <header className="fixed top-0 left-0 right-0 z-40 px-3 pt-3 md:px-6 md:pt-4 pointer-events-none">
+      <div className="mx-auto flex max-w-6xl items-center justify-between gap-2">
+        {/* Left: place + status + live IST clock (or selected data hour when scrubbed) */}
         <button
           type="button"
           onClick={() => onJumpTo?.("screen-vibe")}
-          className="pill-btn pointer-events-auto min-w-0 px-3 text-xs sm:text-sm md:px-4 md:text-base"
-          aria-label="baramati air, jump to top"
+          className="pill-btn pointer-events-auto shrink-0 px-3.5 text-xs sm:text-sm md:px-4"
+          aria-label={`baramati air, ${statusLabel}, ${displayClock}`}
+          title={
+            showLiveClock && dataTime
+              ? `Live IST time · latest model step: ${formatClockOnly(dataTime)}`
+              : `Selected data time: ${displayClock}`
+          }
         >
           <span className="font-display lowercase tracking-tight">baramati</span>
           <span className="text-muted" aria-hidden="true">·</span>
-          <span className="font-semibold lowercase truncate">
-            {isOverride ? "preview" : isForecast ? "forecast" : freshness}
-          </span>
-          {dataTime && !isOverride && (
+          <span className="font-semibold lowercase whitespace-nowrap">{statusLabel}</span>
+          {displayClock && !isOverride && (
             <>
               <span className="hidden sm:inline text-muted" aria-hidden="true">·</span>
-              <span className="hidden sm:inline font-medium text-muted">{clock}</span>
+              <span className="hidden sm:inline font-medium text-muted tabular-nums whitespace-nowrap">
+                {displayClock}
+              </span>
             </>
           )}
         </button>
@@ -45,7 +82,7 @@ export default function TopStrip({
         {/* Center section pills on desktop */}
         <nav
           aria-label="screens"
-          className="hidden lg:flex items-center gap-1 pointer-events-auto"
+          className="hidden lg:flex items-center gap-1 shrink-0 pointer-events-auto"
         >
           {[
             { id: "screen-vibe", label: "vibe check" },
@@ -60,7 +97,7 @@ export default function TopStrip({
                 key={item.id}
                 type="button"
                 onClick={() => onJumpTo?.(item.id)}
-                className={`pill-btn text-sm px-4 ${isActive ? "pill-btn-accent" : ""}`}
+                className={`pill-btn px-3 text-xs xl:px-3.5 xl:text-sm ${isActive ? "pill-btn-accent" : ""}`}
                 aria-current={isActive ? "page" : undefined}
               >
                 {item.label}
@@ -70,9 +107,9 @@ export default function TopStrip({
         </nav>
 
         {/* Right: theme switcher, pause, nerd stuff, share */}
-        <div className="flex items-center gap-1.5 md:gap-2 pointer-events-auto">
+        <div className="flex items-center gap-1.5 shrink-0 pointer-events-auto">
           <div className="hidden md:block">
-            <ThemeSwitcher preference={themePreference} onChange={onChangeTheme} />
+            <ThemeSwitcher preference={themePreference} onChange={onChangeTheme} compact />
           </div>
 
           <button
@@ -89,7 +126,7 @@ export default function TopStrip({
           <button
             type="button"
             onClick={onOpenNerd}
-            className="pill-btn hidden sm:inline-flex text-sm px-3.5"
+            className="pill-btn hidden xl:inline-flex text-sm px-3.5"
             aria-label="open nerd stuff"
           >
             <Terminal className="w-4 h-4" />
@@ -99,7 +136,7 @@ export default function TopStrip({
           <button
             type="button"
             onClick={onOpenNerd}
-            className="pill-icon-btn sm:hidden"
+            className="pill-icon-btn xl:hidden"
             aria-label="open nerd stuff"
             title="nerd stuff"
           >
